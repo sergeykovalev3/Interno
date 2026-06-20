@@ -1,0 +1,103 @@
+@use "../../styles/breakpoints" as *;
+
+.section {
+  padding-block: fluid(24, 40);
+}
+
+.link {
+  display: block;
+  text-decoration: none;
+  border-radius: fluid(24, 70);
+  transition: opacity 0.2s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      opacity: 0.92;
+
+      .playButton {
+        transform: scale(1.04);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover .playButton {
+      transform: none;
+    }
+  }
+}
+
+.frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1200 / 374;
+  min-height: fluid(140, 374);
+  border-radius: fluid(24, 70);
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: fluid(24, 70);
+}
+
+.playOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.playButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: clamp(52px, 11cqi, 132px);
+  height: clamp(52px, 11cqi, 132px);
+  border-radius: 50%;
+  background-color: #fff;
+  transition: transform 0.2s ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.playIcon {
+  width: 16%;
+  height: auto;
+  min-width: fluid(12, 14);
+  max-width: 21px;
+}
+
+@include down(tablet) {
+  .frame {
+    min-height: fluid(160, 220);
+  }
+}
+
+@include down(mobile) {
+  .frame {
+    min-height: fluid(150, 180);
+    border-radius: fluid(16, 24);
+  }
+
+  .image {
+    border-radius: fluid(16, 24);
+  }
+
+  .link {
+    border-radius: fluid(16, 24);
+  }
+}

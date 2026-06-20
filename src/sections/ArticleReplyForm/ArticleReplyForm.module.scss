@@ -1,0 +1,226 @@
+@use "../../styles/breakpoints" as *;
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: fluid(24, 36);
+  width: 100%;
+}
+
+.sectionSuccess {
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: fluid(22, 25);
+  line-height: 125%;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: fluid(24, 36);
+  width: 100%;
+}
+
+.formBody {
+  display: flex;
+  flex-direction: column;
+  gap: fluid(32, 50);
+  width: 100%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: fluid(24, 44) fluid(20, 44);
+  width: 100%;
+}
+
+.fieldGroup {
+  position: relative;
+  padding-bottom: fluid(24, 28);
+  min-width: 0;
+}
+
+.field {
+  display: block;
+  padding-bottom: fluid(10, 13);
+  border-bottom: 1px solid var(--color-border);
+  transition: border-bottom-color 0.25s ease;
+}
+
+.fieldInvalid {
+  border-bottom-color: var(--color-error);
+}
+
+.field:focus-within:not(.fieldInvalid) {
+  border-bottom-color: var(--color-accent);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.input,
+.textarea {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-family-body);
+  font-weight: 400;
+  font-size: fluid(16, 22);
+  line-height: 150%;
+  letter-spacing: 0.01em;
+  color: var(--color-text);
+  outline: none;
+  resize: none;
+
+  &::placeholder {
+    color: var(--color-text-muted);
+    font-family: var(--font-family-body);
+    font-weight: 400;
+    font-size: fluid(16, 22);
+    line-height: 150%;
+    letter-spacing: 0.01em;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.textarea {
+  min-height: fluid(120, 175);
+}
+
+.error {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-size: fluid(14, 16);
+  line-height: 150%;
+  letter-spacing: 0.01em;
+  color: var(--color-error);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0.25s ease;
+  pointer-events: none;
+}
+
+.errorVisible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.checkboxField {
+  display: flex;
+  align-items: flex-start;
+  gap: fluid(8, 10);
+  cursor: pointer;
+}
+
+.checkbox {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: var(--color-accent);
+}
+
+.checkboxText {
+  font-family: var(--font-family-body);
+  font-weight: 400;
+  font-size: fluid(16, 18);
+  line-height: 125%;
+  letter-spacing: 0.02em;
+  color: var(--color-accent);
+}
+
+.submit {
+  align-self: flex-start;
+  box-shadow: 0 10px 10px rgb(192 192 192 / 35%);
+}
+
+.success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: fluid(12, 16);
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+  text-align: center;
+  animation: successFadeIn 0.35s ease forwards;
+}
+
+.successTitle {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: fluid(22, 28);
+  line-height: 125%;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+.successText {
+  margin: 0;
+  max-width: 100%;
+  font-family: var(--font-family-body);
+  font-size: fluid(16, 22);
+  line-height: 150%;
+  letter-spacing: 0.01em;
+  color: var(--color-text-muted);
+}
+
+@keyframes successFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@include down(mobile) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .error {
+    transition: none;
+  }
+
+  .success {
+    animation: none;
+  }
+}

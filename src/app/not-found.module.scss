@@ -1,0 +1,49 @@
+@use "../styles/breakpoints" as *;
+
+.main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(420px, 55vh, 640px);
+  padding-block: fluid(64, 120);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: fluid(24, 40);
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.code {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: fluid(72, 120);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--color-accent);
+}
+
+.heading {
+  --block-heading-gap: #{fluid(8, 12)};
+
+  h1 {
+    font-size: fluid(28, 50);
+  }
+
+  p {
+    font-size: fluid(16, 22);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: fluid(12, 16);
+}

@@ -1,0 +1,87 @@
+@use "../../styles/breakpoints" as *;
+
+.section {
+  padding-top: fluid(80, 200);
+  padding-bottom: fluid(60, 100);
+}
+
+.wrapper {
+  display: flex;
+  align-items: stretch;
+  gap: fluid(24, 40);
+  padding-inline: fluid(0, 20);
+}
+
+.stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: fluid(32, 50);
+  min-width: 0;
+}
+
+.stageInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: fluid(16, 20);
+}
+
+.stageTitle {
+  font-family: var(--font-family-display);
+  font-size: fluid(20, 25);
+  line-height: 125%;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.stageDescription {
+  font-size: fluid(16, 22);
+  line-height: 150%;
+  text-align: center;
+  letter-spacing: 0.01em;
+  color: var(--color-text-muted);
+}
+
+.stageLink {
+  display: inline-flex;
+  align-items: center;
+  gap: fluid(8, 12);
+}
+
+.stageLinkText {
+  font-weight: 600;
+  font-size: fluid(16, 18);
+  line-height: 125%;
+  text-align: center;
+  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
+}
+
+.stageLinkIcon {
+  flex-shrink: 0;
+  width: fluid(16, 18);
+  height: auto;
+}
+
+@include down(laptop) {
+  .stage {
+    gap: fluid(28, 40);
+  }
+}
+
+@include down(tablet) {
+  .wrapper {
+    flex-direction: column;
+    align-items: center;
+    padding-inline: 0;
+  }
+
+  .stage {
+    flex: none;
+    width: 100%;
+    max-width: 420px;
+  }
+}

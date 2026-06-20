@@ -1,0 +1,148 @@
+@use "../../styles/breakpoints" as *;
+
+.section {
+  position: relative;
+}
+
+.bannerWrap {
+  position: relative;
+  height: fluid(240, 356);
+}
+
+.banner {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.bannerImage {
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+
+.bannerImageServices {
+  object-position: 50% 34%;
+}
+
+.bannerImageArticles {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.card {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: fluid(8, 11);
+  width: min(calc(100% - var(--container-padding-x) * 2), 503px);
+  padding: fluid(32, 46) fluid(24, 40);
+  border-radius: fluid(24, 37) fluid(24, 37) 0 0;
+  background-color: var(--color-white);
+  text-align: center;
+}
+
+.title {
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: fluid(32, 50);
+  line-height: 125%;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: fluid(4, 8);
+  font-size: fluid(16, 22);
+  line-height: 150%;
+  letter-spacing: 0.01em;
+}
+
+.breadcrumbItem {
+  display: inline-flex;
+  align-items: center;
+  gap: fluid(4, 8);
+}
+
+.breadcrumbLink {
+  color: var(--color-text-muted);
+  transition: color 0.2s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
+}
+
+.breadcrumbSeparator {
+  color: var(--color-text-muted);
+}
+
+.breadcrumbCurrent {
+  color: var(--color-accent);
+}
+
+@include down(tablet) {
+  .bannerWrap {
+    height: fluid(220, 300);
+  }
+
+  .bannerImage {
+    object-position: 50% 28%;
+  }
+
+  .bannerImageServices {
+    object-position: 50% 40%;
+  }
+
+  .card {
+    width: min(100%, fluid(260, 380));
+    gap: fluid(4, 6);
+    padding: fluid(16, 24) fluid(20, 28);
+    border-radius: fluid(16, 24) fluid(16, 24) 0 0;
+  }
+
+  .title {
+    font-size: fluid(24, 34);
+  }
+
+  .breadcrumbs {
+    font-size: fluid(13, 16);
+    line-height: 140%;
+  }
+}
+
+@include down(mobile) {
+  .bannerWrap {
+    height: fluid(200, 240);
+  }
+
+  .card {
+    width: min(100%, #{fluid(220, 280)});
+    gap: 4px;
+    padding: fluid(12, 16) fluid(16, 20);
+    border-radius: 16px 16px 0 0;
+  }
+
+  .title {
+    font-size: fluid(22, 26);
+    line-height: 120%;
+  }
+
+  .breadcrumbs {
+    font-size: fluid(12, 14);
+  }
+
+  .breadcrumbItem {
+    gap: 4px;
+  }
+}

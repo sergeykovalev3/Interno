@@ -1,0 +1,29 @@
+@use "../../styles/breakpoints" as *;
+
+.section {
+  padding-block: fluid(40, 150);
+
+  @include down(tablet) {
+    padding-block: fluid(28, 64);
+  }
+
+  @include down(mobile) {
+    padding-block: fluid(20, 40);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 368px));
+  justify-content: center;
+  align-items: stretch;
+  gap: fluid(16, 48);
+  width: 100%;
+
+  @include down(tablet) {
+    grid-template-columns: minmax(0, 368px);
+    justify-content: center;
+    justify-items: center;
+    gap: fluid(20, 28);
+  }
+}

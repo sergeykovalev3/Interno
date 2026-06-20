@@ -1,0 +1,172 @@
+@use "../../styles/breakpoints" as *;
+
+.section {
+  padding-block: fluid(40, 150);
+
+  @include down(laptop) {
+    padding-block: fluid(32, 80);
+  }
+
+  @include down(tablet) {
+    padding-block: fluid(24, 56);
+  }
+
+  @include down(mobile) {
+    padding-block: fluid(20, 36);
+  }
+}
+
+.layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: fluid(24, 42);
+  width: 100%;
+
+  @include down(laptop) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: fluid(20, 32);
+  }
+}
+
+.metaCard {
+  flex: 0 0 auto;
+  width: min(100%, 500px);
+  padding: fluid(32, 55) fluid(24, 84);
+  border-radius: fluid(32, 70);
+  background-color: var(--color-surface);
+
+  @include down(laptop) {
+    width: fit-content;
+    max-width: 100%;
+    padding: fluid(28, 40) fluid(24, 40);
+    border-radius: fluid(24, 48);
+  }
+
+  @include down(tablet) {
+    padding: fluid(24, 32) fluid(20, 28);
+    border-radius: fluid(20, 32);
+  }
+}
+
+.metaList {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: fluid(24, 50);
+  row-gap: fluid(16, 20);
+  margin: 0;
+
+  @include down(laptop) {
+    grid-template-columns: auto auto;
+  }
+
+  @include down(tablet) {
+    column-gap: fluid(16, 24);
+    row-gap: fluid(12, 16);
+  }
+}
+
+.metaRow {
+  display: contents;
+}
+
+.metaLabel {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: fluid(18, 22);
+  line-height: 150%;
+  letter-spacing: 0.22px;
+  color: var(--color-text-muted);
+
+  @include down(tablet) {
+    font-size: fluid(16, 18);
+  }
+
+  @include down(mobile) {
+    font-size: fluid(14, 16);
+    letter-spacing: 0.16px;
+  }
+}
+
+.metaValue {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-weight: 400;
+  font-size: fluid(18, 22);
+  line-height: 150%;
+  letter-spacing: 0.22px;
+  color: var(--color-text-muted);
+
+  @include down(tablet) {
+    font-size: fluid(16, 18);
+  }
+
+  @include down(mobile) {
+    font-size: fluid(14, 16);
+    letter-spacing: 0.16px;
+  }
+}
+
+.content {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 658px;
+  display: flex;
+  flex-direction: column;
+  gap: fluid(8, 11);
+
+  @include down(laptop) {
+    max-width: none;
+    width: 100%;
+    gap: fluid(8, 12);
+  }
+
+  @include down(tablet) {
+    gap: fluid(6, 10);
+  }
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: fluid(32, 50);
+  line-height: 125%;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+
+  @include down(tablet) {
+    font-size: fluid(28, 42);
+  }
+
+  @include down(mobile) {
+    font-size: fluid(26, 36);
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: fluid(12, 16);
+
+  @include down(tablet) {
+    gap: fluid(10, 14);
+  }
+}
+
+.paragraph {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-weight: 400;
+  font-size: fluid(16, 22);
+  line-height: 150%;
+  letter-spacing: 0.01em;
+  color: var(--color-text-muted);
+
+  @include down(tablet) {
+    font-size: fluid(16, 20);
+    line-height: 155%;
+  }
+}

@@ -1,0 +1,105 @@
+@use "../../styles/breakpoints" as *;
+
+.section {
+  padding-block: fluid(60, 100);
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: fluid(24, 40);
+  padding: fluid(32, 88) fluid(16, 25);
+  border-radius: fluid(32, 70);
+  background-color: var(--color-surface);
+
+  h2 {
+    font-size: fluid(32, 50);
+    max-width: fluid(280, 800);
+  }
+}
+
+.testimonialsWrapper {
+  display: flex;
+  align-items: stretch;
+  gap: fluid(16, 20);
+  width: 100%;
+}
+
+.testimonialItem {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: fluid(20, 25);
+  min-width: 0;
+  padding: fluid(28, 53) fluid(20, 37) fluid(48, 85);
+  background-color: var(--color-white);
+  border-radius: fluid(20, 30);
+}
+
+.testimonialHead {
+  display: flex;
+  align-items: center;
+  gap: fluid(16, 25);
+}
+
+.testimonialImage {
+  flex-shrink: 0;
+  width: fluid(56, 77);
+  height: fluid(56, 77);
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+}
+
+.testimonialInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.testimonialName {
+  font-family: var(--font-family-display);
+  font-size: fluid(20, 25);
+  line-height: 150%;
+  letter-spacing: 0.01em;
+  color: var(--color-text);
+}
+
+.testimonialLocation {
+  font-size: fluid(16, 18);
+  line-height: 150%;
+  letter-spacing: 0.01em;
+  color: var(--color-text-muted);
+}
+
+.testimonialText {
+  font-size: fluid(16, 22);
+  line-height: 150%;
+  letter-spacing: 0.01em;
+  color: var(--color-text-muted);
+}
+
+@include down(laptop) {
+  .testimonialItem {
+    padding-bottom: fluid(40, 64);
+  }
+}
+
+@include down(tablet) {
+  .wrapper {
+    padding-inline: fluid(16, 20);
+  }
+
+  .testimonialsWrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .testimonialItem {
+    flex: none;
+    width: 100%;
+    max-width: 480px;
+  }
+}

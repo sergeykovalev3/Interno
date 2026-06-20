@@ -1,0 +1,105 @@
+@use "../../styles/breakpoints" as *;
+
+.section {
+  padding-block: fluid(50, 100);
+}
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: fluid(40, 75);
+
+  @include down(tablet) {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.info {
+  flex: 475 1 0;
+  min-width: 0;
+  max-width: 475px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: fluid(24, 45);
+
+  @include down(tablet) {
+    flex: none;
+    width: 100%;
+  }
+
+  h2 {
+    font-size: fluid(28, 50);
+  }
+
+  p {
+    font-size: fluid(16, 22);
+  }
+}
+
+.heading {
+  --block-heading-gap: #{fluid(16, 33)};
+}
+
+.phone {
+  display: flex;
+  align-items: center;
+  gap: fluid(12, 15);
+}
+
+.phoneIcon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fluid(64, 93);
+  height: fluid(64, 93);
+  border-radius: 50%;
+  background-color: var(--color-surface);
+
+  svg {
+    width: fluid(22, 34);
+    height: fluid(22, 34);
+  }
+}
+
+.phoneInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.phoneNumber {
+  font-weight: 700;
+  font-size: fluid(18, 24);
+  line-height: 150%;
+  letter-spacing: 0.01em;
+  color: var(--color-text-muted);
+}
+
+.phoneInfoText {
+  font-size: fluid(16, 22);
+  line-height: 150%;
+  letter-spacing: 0.01em;
+  color: var(--color-text-muted);
+}
+
+.image {
+  flex: 653 1 0;
+  min-width: 0;
+  max-width: 653px;
+  overflow: hidden;
+  border-radius: 0 fluid(120, 326) 0 fluid(60, 123);
+
+  @include down(tablet) {
+    flex: none;
+    width: 100%;
+    max-width: 653px;
+  }
+}
+
+.imagePhoto {
+  display: block;
+  width: 100%;
+  height: auto;
+}

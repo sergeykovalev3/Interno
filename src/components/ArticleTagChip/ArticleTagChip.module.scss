@@ -1,0 +1,32 @@
+@use "../../styles/breakpoints" as *;
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: fluid(10, 13) fluid(20, 25);
+  border-radius: fluid(8, 10);
+  font-family: var(--font-family-body);
+  font-weight: 400;
+  font-size: fluid(16, 18);
+  line-height: 125%;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      opacity: 0.88;
+    }
+  }
+}
+
+.chipDark {
+  background-color: var(--color-text);
+  color: var(--color-white);
+}
+
+.chipSurface {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}

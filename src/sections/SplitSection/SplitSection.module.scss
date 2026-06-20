@@ -1,0 +1,87 @@
+@use "../../styles/breakpoints" as *;
+
+.section {
+  padding-block: fluid(40, 80);
+}
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: fluid(40, 75);
+
+  @include down(tablet) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.reverse {
+  flex-direction: row-reverse;
+
+  @include down(tablet) {
+    flex-direction: column;
+  }
+}
+
+.content {
+  flex: 475 1 0;
+  min-width: 0;
+  max-width: 475px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: fluid(24, 45);
+
+  @include down(tablet) {
+    flex: none;
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.heading {
+  --block-heading-gap: #{fluid(16, 33)};
+
+  h2 {
+    font-size: fluid(28, 50);
+  }
+
+  p {
+    font-size: fluid(16, 22);
+  }
+}
+
+.image {
+  position: relative;
+  flex: 659 1 0;
+  width: 100%;
+  max-width: fluid(320, 659);
+  aspect-ratio: 659 / 377;
+  overflow: hidden;
+  border-radius: fluid(40, 70);
+  background-color: #c4c4c4;
+
+  @include down(tablet) {
+    flex: none;
+    max-width: none;
+  }
+}
+
+.imagePhoto {
+  object-fit: cover;
+}
+
+.imageIntrinsic {
+  flex: 600 1 0;
+  max-width: fluid(320, 600);
+  aspect-ratio: auto;
+  overflow: visible;
+  background-color: transparent;
+}
+
+.imagePhotoIntrinsic {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: fluid(40, 70);
+}

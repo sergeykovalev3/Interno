@@ -1,0 +1,14 @@
+@use "../../styles/breakpoints" as *;
+
+.section {
+  padding-block: fluid(40, 100);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: fluid(40, 63);
+  width: 100%;
+  max-width: 804px;
+  margin-inline: auto;
+}

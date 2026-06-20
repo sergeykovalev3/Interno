@@ -1,0 +1,192 @@
+@use "../../styles/breakpoints" as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 368px;
+  height: 100%;
+  justify-self: center;
+  padding: fluid(40, 64) 0;
+  border-radius: fluid(24, 33);
+  background-color: var(--color-surface);
+}
+
+.cardHighlighted {
+  box-shadow: 0 fluid(8, 10) fluid(16, 20) rgb(136 136 136 / 25%);
+}
+
+.inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 100%;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  max-width: 218px;
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: fluid(20, 25);
+  line-height: 150%;
+  letter-spacing: 0.25px;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.priceBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: fluid(96, 140);
+  text-align: center;
+  color: var(--color-text);
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  letter-spacing: 0.25px;
+}
+
+.currency {
+  font-size: fluid(18, 25);
+  line-height: 1;
+}
+
+.amount {
+  font-size: fluid(56, 85);
+  line-height: 1;
+}
+
+.amountHighlighted {
+  color: var(--color-accent);
+}
+
+.period {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: fluid(18, 25);
+  line-height: 150%;
+  letter-spacing: 0.25px;
+}
+
+.dividerWrap {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: fluid(44, 56);
+  margin-block: fluid(4, 8);
+}
+
+.divider {
+  width: 100%;
+  margin: 0;
+  border: none;
+  border-top: 1px solid var(--color-border);
+}
+
+.badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  padding: fluid(8, 10) fluid(20, 38);
+  border-radius: fluid(14, 18);
+  background-color: var(--color-button-black);
+  font-family: var(--font-family-body);
+  font-weight: 600;
+  font-size: fluid(14, 18);
+  line-height: 125%;
+  letter-spacing: 0.36px;
+  text-align: center;
+  color: var(--color-white);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: fluid(20, 28);
+  width: min(100%, 279px);
+  min-height: 0;
+}
+
+.features {
+  flex: 1;
+  width: 100%;
+  min-height: fluid(200, 250);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.feature {
+  font-family: var(--font-family-body);
+  font-weight: 400;
+  font-size: fluid(16, 20);
+  line-height: 250%;
+  letter-spacing: 0.2px;
+  color: var(--color-text-muted);
+}
+
+.button {
+  flex-shrink: 0;
+  margin-top: auto;
+  box-shadow: 0 fluid(8, 10) fluid(8, 10) rgb(192 192 192 / 35%);
+}
+
+@include down(tablet) {
+  .feature {
+    line-height: 200%;
+  }
+
+  .features {
+    min-height: fluid(180, 220);
+  }
+
+  .hideDividerWhenStacked .dividerWrap {
+    display: none;
+  }
+}
+
+@include down(mobile) {
+  .body {
+    width: 100%;
+    padding-inline: fluid(16, 24);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge {
+    transform: translate(-50%, -50%);
+  }
+}

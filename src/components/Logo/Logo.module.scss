@@ -1,0 +1,20 @@
+@use "../../styles/breakpoints" as *;
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: fluid(8, 10);
+}
+
+.logoIcon {
+  flex-shrink: 0;
+  width: fluid(28, 34);
+  height: auto;
+}
+
+.text {
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: fluid(28, 40);
+  color: var(--color-text);
+}

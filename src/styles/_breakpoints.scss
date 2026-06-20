@@ -1,0 +1,70 @@
+@use "sass:map";
+@use "sass:math";
+@use "sass:string";
+
+$breakpoints: (
+  mobile: 480px,
+  tablet: 768px,
+  laptop: 1024px,
+);
+
+@function breakpoint($name) {
+  @if map.has-key($breakpoints, $name) {
+    @return map.get($breakpoints, $name);
+  }
+
+  @error "Unknown breakpoint `#{$name}`. Available: #{map.keys($breakpoints)}.";
+}
+
+@mixin down($name) {
+  @media (max-width: breakpoint($name)) {
+    @content;
+  }
+}
+
+@mixin up($name) {
+  @media (min-width: #{breakpoint($name) + 1px}) {
+    @content;
+  }
+}
+
+@mixin between($lower, $upper) {
+  @media (min-width: #{breakpoint($lower) + 1px}) and (max-width: breakpoint($upper)) {
+    @content;
+  }
+}
+
+@function to-px($value) {
+  @if math.is-unitless($value) {
+    @return $value * 1px;
+  }
+
+  @return $value;
+}
+
+@function round-value($value, $precision: 4) {
+  $factor: math.pow(10, $precision);
+
+  @return math.div(math.round($value * $factor), $factor);
+}
+
+@function fluid($min, $max, $min-vw: 375, $max-vw: 1230) {
+  $min-value: to-px($min);
+  $max-value: to-px($max);
+  $min-viewport: to-px($min-vw);
+  $max-viewport: to-px($max-vw);
+  $range: $max-value - $min-value;
+  $viewport-range: $max-viewport - $min-viewport;
+
+  @if $range == 0 {
+    @return $min-value;
+  }
+
+  $ratio: math.div($range, $viewport-range);
+  $vw-slope: round-value($ratio * 100);
+  $px-offset: round-value($min-value - $ratio * $min-viewport);
+
+  @return string.unquote(
+    "clamp(#{$min-value}, calc(#{$px-offset} + #{$vw-slope}vw), #{$max-value})"
+  );
+}

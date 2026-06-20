@@ -1,0 +1,197 @@
+@use "../../styles/breakpoints" as *;
+
+.section {
+  padding-block: fluid(50, 100);
+  background-color: var(--color-surface);
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: fluid(32, 40);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: fluid(28, 50);
+  line-height: 125%;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: fluid(16, 22);
+  width: 100%;
+  max-width: 1200px;
+  align-items: start;
+  justify-items: center;
+
+  @include down(laptop) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include down(mobile) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.flipCard {
+  position: relative;
+  width: 100%;
+  max-width: fluid(240, 284);
+  aspect-ratio: 284 / 433;
+  perspective: 1200px;
+}
+
+.flipCardInner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.65s ease;
+}
+
+.flipCardFront,
+.flipCardBack {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 30px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flipCardFront {
+  transform: rotateY(0deg) translateZ(1px);
+}
+
+.flipCardBack {
+  transform: rotateY(180deg) translateZ(1px);
+  background-color: var(--color-white);
+}
+
+.flipCardBackInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+@media (hover: hover) {
+  .flipCard:hover .flipCardInner {
+    transform: rotateY(180deg);
+  }
+}
+
+@media (hover: none) {
+  .flipCard {
+    cursor: pointer;
+  }
+
+  .flipCardFlipped .flipCardInner {
+    transform: rotateY(180deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flipCardInner {
+    transition: none;
+  }
+}
+
+.photo {
+  object-fit: contain;
+}
+
+.infoCardContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding-block: fluid(40, 70);
+  padding-inline: fluid(16, 29);
+  text-align: center;
+}
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: fluid(4, 6);
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: fluid(20, 25);
+  line-height: 150%;
+  letter-spacing: 0.01em;
+  color: var(--color-text);
+}
+
+.role {
+  margin: 0;
+  font-size: fluid(16, 18);
+  line-height: 150%;
+  letter-spacing: 0.01em;
+  color: var(--color-text-muted);
+}
+
+.socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: fluid(32, 44);
+  margin: 0;
+}
+
+.socialLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+  transition: color 0.2s ease;
+
+  svg {
+    width: fluid(16, 19);
+    height: fluid(16, 19);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
+}
+
+.contacts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.contactLink {
+  font-size: fluid(16, 18);
+  line-height: 150%;
+  letter-spacing: 0.01em;
+  color: var(--color-text-muted);
+  transition: color 0.2s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
+}

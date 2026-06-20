@@ -1,0 +1,62 @@
+@use "../../styles/breakpoints" as *;
+
+.section {
+  padding-block: fluid(32, 50);
+}
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: fluid(16, 20);
+  padding-inline: fluid(0, 55);
+}
+
+.partner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.partnerImage {
+  width: fluid(64, 100);
+  height: auto;
+}
+
+@include down(laptop) {
+  .wrapper {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: fluid(24, 36);
+    padding-inline: 0;
+  }
+}
+
+@include down(tablet) {
+  .wrapper {
+    gap: fluid(20, 28);
+  }
+
+  .partner {
+    flex: 0 1 30%;
+    max-width: fluid(72, 100);
+  }
+}
+
+@include down(mobile) {
+  .wrapper {
+    flex-direction: column;
+    gap: fluid(28, 40);
+  }
+
+  .partner {
+    flex: none;
+    width: 100%;
+    max-width: none;
+  }
+
+  .partnerImage {
+    width: fluid(120, 180);
+  }
+}

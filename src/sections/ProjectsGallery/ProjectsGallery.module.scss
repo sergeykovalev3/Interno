@@ -1,0 +1,93 @@
+@use "../../styles/breakpoints" as *;
+
+.section {
+  padding-block: fluid(40, 150);
+
+  @include down(tablet) {
+    padding-block: fluid(28, 64);
+  }
+
+  @include down(mobile) {
+    padding-block: fluid(20, 40);
+  }
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: fluid(32, 61);
+  width: 100%;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.28s ease,
+    transform 0.28s ease;
+}
+
+.gridHidden {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+}
+
+.columnsDesktop {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 585px));
+  justify-content: center;
+  align-items: start;
+  gap: fluid(24, 30);
+  width: 100%;
+
+  @include down(tablet) {
+    display: none;
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: fluid(24, 55);
+  min-width: 0;
+  width: 100%;
+}
+
+.stackMobile {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: fluid(24, 40);
+  width: 100%;
+
+  @include down(tablet) {
+    display: flex;
+    width: 80%;
+    max-width: 585px;
+  }
+
+  @include down(mobile) {
+    width: 100%;
+    max-width: none;
+  }
+
+  > * {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid {
+    transition: none;
+  }
+
+  .gridHidden {
+    transform: none;
+  }
+}

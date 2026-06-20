@@ -1,0 +1,138 @@
+@use "../../styles/breakpoints" as *;
+
+.section {
+  padding-block: fluid(32, 200);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 358px));
+  justify-content: center;
+  align-items: center;
+  row-gap: fluid(24, 88);
+  column-gap: fluid(12, 42);
+  width: 100%;
+
+  @include down(laptop) {
+    grid-template-columns: repeat(2, minmax(0, 398px));
+    row-gap: fluid(20, 48);
+    column-gap: fluid(12, 22);
+  }
+
+  @include down(tablet) {
+    grid-template-columns: minmax(0, 398px);
+    row-gap: fluid(16, 40);
+  }
+}
+
+.card {
+  width: 100%;
+  max-width: 358px;
+  justify-self: center;
+  min-width: 0;
+
+  @include down(laptop) {
+    max-width: 398px;
+  }
+}
+
+.cardInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: fluid(20, 52);
+  width: 100%;
+}
+
+.cardHighlighted {
+  max-width: 398px;
+  padding: fluid(20, 83) fluid(12, 20);
+  border-radius: fluid(20, 30);
+  background-color: var(--color-surface);
+
+  .cardInner {
+    gap: fluid(16, 46);
+  }
+
+  .cardContent {
+    gap: fluid(8, 13);
+  }
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: fluid(12, 20);
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: fluid(20, 25);
+  line-height: 125%;
+  color: var(--color-text);
+}
+
+.description {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-weight: 400;
+  font-size: fluid(16, 22);
+  line-height: 150%;
+  letter-spacing: 0.22px;
+  color: var(--color-text-muted);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: fluid(8, 12);
+  transition: color 0.2s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-accent);
+
+      .linkText {
+        color: var(--color-accent);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.linkText {
+  font-family: var(--font-family-body);
+  font-weight: 600;
+  font-size: fluid(16, 18);
+  line-height: 125%;
+  letter-spacing: 0.36px;
+  color: var(--color-text-muted);
+  transition: color 0.2s ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.linkIcon {
+  flex-shrink: 0;
+  width: fluid(14, 16);
+  height: auto;
+}
+
+@include down(tablet) {
+  .cardInner {
+    gap: fluid(16, 28);
+  }
+
+  .cardContent {
+    gap: fluid(10, 14);
+  }
+}

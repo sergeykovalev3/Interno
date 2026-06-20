@@ -1,0 +1,100 @@
+@use "../../styles/breakpoints" as *;
+
+.root {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  width: max-content;
+  max-width: 100%;
+  border: 1px solid var(--color-accent);
+  border-radius: fluid(14, 18);
+}
+
+.tab {
+  flex: 0 0 auto;
+  padding: fluid(12, 26) fluid(16, 48);
+  border: none;
+  border-radius: fluid(14, 18);
+  background: transparent;
+  font-family: var(--font-family-body);
+  font-weight: 600;
+  font-size: fluid(14, 18);
+  line-height: 125%;
+  letter-spacing: 0.36px;
+  text-align: center;
+  color: var(--color-text);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+.tabActive {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+@include down(laptop) {
+  .tab {
+    padding: fluid(12, 22) fluid(14, 32);
+    font-size: fluid(13, 16);
+  }
+}
+
+@include down(tablet) {
+  .root {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: fluid(8, 12);
+    width: min(100%, 420px);
+    max-width: 100%;
+    border: none;
+    border-radius: 0;
+  }
+
+  .tab {
+    width: 100%;
+    padding: fluid(12, 16) fluid(10, 16);
+    border: 1px solid var(--color-accent);
+    border-radius: fluid(12, 16);
+    font-size: fluid(12, 14);
+    white-space: normal;
+  }
+
+  .tabActive {
+    border-color: var(--color-accent);
+  }
+}
+
+@include down(mobile) {
+  .root {
+    width: 100%;
+    gap: fluid(8, 10);
+  }
+
+  .tab {
+    padding: fluid(10, 14) fluid(8, 12);
+    font-size: fluid(12, 13);
+    letter-spacing: 0.2px;
+    border-radius: fluid(10, 14);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab {
+    transition: none;
+  }
+}

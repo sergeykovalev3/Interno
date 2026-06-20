@@ -1,0 +1,95 @@
+@use "../../styles/breakpoints" as *;
+
+.article {
+  position: relative;
+  width: 100%;
+  max-width: 382px;
+  justify-self: center;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: fluid(16, 21);
+  padding: fluid(16, 21);
+  border: 1px solid var(--color-border);
+  border-radius: fluid(32, 62);
+  box-shadow: 0 10px 30px rgb(255 255 255 / 25%);
+}
+
+.cardWhite {
+  background-color: var(--color-white);
+}
+
+.cardSurface {
+  background-color: var(--color-surface);
+  box-shadow: 0 10px 15px rgb(255 255 255 / 25%);
+}
+
+.imageWrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: fluid(24, 41) fluid(24, 41) 0 0;
+  aspect-ratio: 340 / 289;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.tag {
+  position: absolute;
+  left: fluid(12, 20);
+  bottom: fluid(12, 20);
+  padding: fluid(4, 6) fluid(8, 11);
+  border-radius: 8px 8px 8px 0;
+  background-color: var(--color-white);
+  font-size: fluid(14, 16);
+  line-height: 150%;
+  letter-spacing: 0.01em;
+  color: var(--color-text-muted);
+  text-transform: capitalize;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: fluid(20, 30);
+}
+
+.title {
+  margin: 0;
+  min-height: fluid(48, 70);
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: fluid(20, 25);
+  line-height: 125%;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+
+  a {
+    color: inherit;
+    transition: color 0.2s ease;
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-accent);
+      }
+    }
+  }
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: fluid(12, 20);
+}
+
+.date {
+  font-size: fluid(14, 16);
+  line-height: 150%;
+  letter-spacing: 0.01em;
+  color: var(--color-text-muted);
+  text-transform: capitalize;
+}

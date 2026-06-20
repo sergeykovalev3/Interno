@@ -1,0 +1,130 @@
+@use "../../styles/breakpoints" as *;
+
+.section {
+  padding-block: fluid(40, 80);
+}
+
+.grid {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: fluid(32, 83);
+  width: 100%;
+
+  @include down(mobile) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: fluid(24, 32);
+  }
+}
+
+.column {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 435px;
+  display: flex;
+  flex-direction: column;
+  gap: fluid(16, 23);
+
+  @include down(mobile) {
+    flex: none;
+    max-width: none;
+    width: 100%;
+  }
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: fluid(28, 50);
+  line-height: 125%;
+  letter-spacing: 0.01em;
+  color: var(--color-text);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: fluid(20, 34);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: fluid(12, 16);
+}
+
+.number {
+  flex-shrink: 0;
+  align-self: center;
+  min-width: fluid(16, 20);
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: fluid(16, 20);
+  line-height: 1;
+  letter-spacing: 0.4px;
+  color: var(--color-accent);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-family-body);
+  font-weight: 400;
+  font-size: fluid(16, 22);
+  line-height: 150%;
+  letter-spacing: 0.22px;
+  color: var(--color-text-muted);
+}
+
+.divider {
+  flex-shrink: 0;
+  align-self: stretch;
+  width: 1px;
+  min-height: fluid(180, 249);
+  margin-top: fluid(24, 49);
+  background-color: var(--color-border);
+
+  @include down(mobile) {
+    display: none;
+  }
+}
+
+@include between(mobile, laptop) {
+  .grid {
+    gap: fluid(16, 40);
+  }
+}
+
+@include between(mobile, tablet) {
+  .title {
+    font-size: fluid(22, 28);
+  }
+
+  .text {
+    font-size: fluid(14, 16);
+  }
+
+  .list {
+    gap: fluid(12, 18);
+  }
+
+  .item {
+    gap: fluid(8, 12);
+  }
+
+  .divider {
+    margin-top: fluid(16, 28);
+    min-height: fluid(140, 200);
+  }
+}
+
+@include down(mobile) {
+  .list {
+    gap: fluid(12, 20);
+  }
+}

@@ -1,0 +1,138 @@
+@use "../../styles/breakpoints" as *;
+
+.section {
+  padding-block: fluid(50, 100);
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: fluid(40, 90);
+}
+
+.heading {
+  max-width: 740px;
+  --block-heading-gap: #{fluid(6, 8)};
+
+  h2 {
+    font-size: fluid(28, 50);
+  }
+
+  p {
+    font-size: fluid(16, 22);
+  }
+}
+
+.projects {
+  width: 100%;
+}
+
+.columnsDesktop {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  column-gap: fluid(40, 100);
+  width: 100%;
+
+  @include down(tablet) {
+    display: none;
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: fluid(32, 55);
+  min-width: 0;
+}
+
+.stackMobile {
+  display: none;
+  flex-direction: column;
+  gap: fluid(32, 55);
+  width: 100%;
+  max-width: 525px;
+  margin-inline: auto;
+
+  @include down(tablet) {
+    display: flex;
+  }
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: fluid(16, 25);
+  min-width: 0;
+  width: 100%;
+}
+
+.projectImage {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 548 / 525;
+}
+
+.radiusTopRight {
+  border-top-right-radius: fluid(40, 80);
+}
+
+.radiusTopLeft {
+  border-top-left-radius: fluid(40, 80);
+}
+
+.radiusBottomRight {
+  border-bottom-right-radius: fluid(40, 80);
+}
+
+.radiusBottomLeft {
+  border-bottom-left-radius: fluid(40, 80);
+}
+
+@include down(tablet) {
+  .radiusTopRight,
+  .radiusTopLeft,
+  .radiusBottomRight,
+  .radiusBottomLeft {
+    border-radius: 0;
+    border-top-right-radius: fluid(40, 80);
+  }
+}
+
+.projectPhoto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.projectContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: fluid(12, 20);
+}
+
+.projectInfo {
+  display: flex;
+  flex-direction: column;
+  gap: fluid(4, 5);
+  min-width: 0;
+}
+
+.projectTitle {
+  font-family: var(--font-family-display);
+  font-size: fluid(20, 25);
+  line-height: 125%;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+.projectTag {
+  font-size: fluid(16, 22);
+  line-height: 150%;
+  letter-spacing: 0.01em;
+  color: var(--color-text-muted);
+}

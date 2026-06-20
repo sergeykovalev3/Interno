@@ -1,0 +1,77 @@
+@use "../../styles/breakpoints" as *;
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: fluid(8, 11);
+  padding: fluid(14, 26) fluid(18, 37);
+  border-radius: fluid(12, 18);
+  background-color: var(--color-accent);
+  box-shadow: 0 fluid(6, 10) fluid(6, 10) #1f2022;
+  font-family: var(--font-family-body);
+  font-weight: 600;
+  font-size: fluid(14, 18);
+  line-height: 125%;
+  letter-spacing: 0.36px;
+  text-align: center;
+  color: var(--color-white);
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: color-mix(in srgb, var(--color-accent) 88%, var(--color-text));
+    }
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 3px;
+  }
+
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+.label {
+  display: inline-block;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: fluid(12, 16);
+  height: auto;
+}
+
+@include down(tablet) {
+  .root {
+    gap: fluid(8, 10);
+    padding: fluid(14, 22) fluid(16, 28);
+    font-size: fluid(14, 16);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition: none;
+
+    &:active {
+      transform: none;
+    }
+  }
+}

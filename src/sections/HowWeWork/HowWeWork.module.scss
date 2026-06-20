@@ -1,0 +1,177 @@
+@use "../../styles/breakpoints" as *;
+
+.section {
+  padding-bottom: fluid(32, 100);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: fluid(28, 100);
+  padding-block: fluid(28, 160);
+  padding-inline: fluid(12, 116);
+  border-radius: fluid(24, 70);
+  background-color: var(--color-surface);
+}
+
+.heading {
+  max-width: 802px;
+  --block-heading-gap: #{fluid(4, 8)};
+
+  h2 {
+    font-family: var(--font-family-display);
+    font-weight: 400;
+    font-size: fluid(24, 50);
+    line-height: 125%;
+    color: #363b41;
+  }
+
+  p {
+    max-width: 802px;
+    font-family: var(--font-family-body);
+    font-weight: 400;
+    font-size: fluid(15, 22);
+    line-height: 150%;
+    letter-spacing: 0.22px;
+    color: var(--color-text-muted);
+  }
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: fluid(24, 70);
+  width: 100%;
+  max-width: 967px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: fluid(20, 51);
+  width: 100%;
+
+  @include down(tablet) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.stepReverse {
+  flex-direction: row-reverse;
+
+  @include down(tablet) {
+    flex-direction: column;
+  }
+}
+
+.image {
+  flex: 453 1 0;
+  min-width: 0;
+  max-width: 453px;
+  overflow: hidden;
+  border-radius: 0 fluid(24, 123) 0 fluid(40, 326.5);
+
+  @include down(tablet) {
+    flex: none;
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.imagePhoto {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.content {
+  flex: 456 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: fluid(20, 79);
+  width: 100%;
+  max-width: 456px;
+
+  @include down(tablet) {
+    flex: none;
+    max-width: none;
+    gap: fluid(16, 32);
+  }
+}
+
+.stepMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: fluid(12, 40);
+  width: 100%;
+  max-width: 452px;
+}
+
+.stepIcon {
+  flex-shrink: 0;
+  width: fluid(48, 86);
+  height: auto;
+  color: var(--color-accent);
+}
+
+.stepNumber {
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: fluid(48, 120);
+  line-height: 125%;
+  color: var(--color-white);
+  user-select: none;
+}
+
+.stepInfo {
+  display: flex;
+  flex-direction: column;
+  gap: fluid(8, 11);
+  width: 100%;
+  max-width: 456px;
+}
+
+.stepTitle {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: fluid(22, 35);
+  line-height: 125%;
+  color: var(--color-text);
+}
+
+.stepDescription {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-weight: 400;
+  font-size: fluid(15, 22);
+  line-height: 150%;
+  letter-spacing: 0.22px;
+  color: var(--color-text-muted);
+}
+
+@include down(tablet) {
+  .stepMeta {
+    max-width: none;
+  }
+
+  .stepIcon {
+    width: fluid(44, 64);
+  }
+
+  .stepNumber {
+    font-size: fluid(40, 72);
+  }
+
+  .stepTitle {
+    font-size: fluid(20, 28);
+  }
+
+  .stepDescription {
+    font-size: fluid(15, 18);
+  }
+}

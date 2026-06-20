@@ -1,0 +1,71 @@
+@use "../../styles/breakpoints" as *;
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: fluid(8, 10);
+
+  padding: fluid(16, 26) fluid(28, 48);
+  border-radius: fluid(14, 18);
+
+  background-color: var(--color-button-black);
+
+  font-family: var(--font-family-body);
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: fluid(15, 18);
+  line-height: 125%;
+  text-align: center;
+  letter-spacing: 0.02em;
+  color: var(--color-button-black-text);
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-button-black-hover);
+    }
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+.label {
+  display: inline-block;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: fluid(14, 18);
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition: none;
+
+    &:active {
+      transform: none;
+    }
+  }
+}

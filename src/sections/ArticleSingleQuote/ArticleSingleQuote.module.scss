@@ -1,0 +1,59 @@
+@use "../../styles/breakpoints" as *;
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: fluid(8, 12);
+  width: 100%;
+  margin: 0;
+  padding: fluid(18, 28) fluid(24, 48) fluid(24, 32);
+  border-radius: fluid(32, 50);
+  background-color: var(--color-surface);
+  text-align: center;
+}
+
+.markSlot {
+  position: relative;
+  width: 100%;
+  height: fluid(64, 96);
+  flex-shrink: 0;
+}
+
+.mark {
+  position: absolute;
+  top: -100%;
+  left: 50%;
+  display: block;
+  font-family: var(--font-family-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: fluid(120, 200);
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--color-accent);
+  pointer-events: none;
+  transform: translateX(calc(-50% + 0.14em)) rotate(180deg);
+  transform-origin: center center;
+}
+
+.quote {
+  margin: 0;
+}
+
+.line {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: fluid(20, 25);
+  line-height: 125%;
+  letter-spacing: 0.02em;
+  color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark {
+    transform: translateX(calc(-50% + 0.14em)) rotate(180deg);
+  }
+}

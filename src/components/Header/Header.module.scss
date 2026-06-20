@@ -1,0 +1,210 @@
+@use "../../styles/breakpoints" as *;
+
+.header {
+  position: relative;
+  z-index: 100;
+}
+
+.headerBar {
+  position: relative;
+  z-index: 2;
+  padding-block: fluid(16, 28);
+  background-color: var(--color-white);
+}
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: fluid(8, 10);
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: fluid(16, 30);
+}
+
+.menuList {
+  display: flex;
+  gap: fluid(16, 30);
+
+  @include down(tablet) {
+    display: none;
+  }
+}
+
+.menuLink {
+  position: relative;
+  display: inline-block;
+  font-size: fluid(16, 20);
+  line-height: 125%;
+  color: var(--color-text);
+  transition: color 0.2s ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.25s ease;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-accent);
+    }
+
+    &:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &::after {
+      transition: none;
+    }
+  }
+}
+
+.burgerButton {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: fluid(36, 40);
+  height: fluid(36, 40);
+  flex-shrink: 0;
+
+  @include down(tablet) {
+    display: inline-flex;
+  }
+}
+
+.burgerBar {
+  display: block;
+  width: fluid(22, 25);
+  height: 2px;
+  background-color: var(--color-text);
+  border-radius: 1px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+
+  .burgerButton[aria-expanded="true"] & {
+    &:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    &:nth-child(2) {
+      opacity: 0;
+    }
+
+    &:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.mobileMenu {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding:
+    var(--header-height, 90px)
+    var(--container-padding-x)
+    fluid(24, 40);
+  background-color: var(--color-white);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s ease;
+
+  @include up(tablet) {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+:global(html.scroll-lock) .mobileMenu {
+  right: var(--scrollbar-width, 0px);
+}
+
+.mobileMenuOpen {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mobileMenuNav {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.35s ease 0.05s,
+    transform 0.35s ease 0.05s;
+
+  .mobileMenuOpen & {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+    transition: none;
+
+    .mobileMenuOpen & {
+      transform: none;
+    }
+  }
+}
+
+.mobileMenuList {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: fluid(24, 36);
+  text-align: center;
+}
+
+.mobileMenuLink {
+  display: inline-block;
+  font-size: fluid(22, 28);
+  line-height: 125%;
+  color: var(--color-text);
+  transition: color 0.2s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

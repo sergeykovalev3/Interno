@@ -1,0 +1,40 @@
+@use "../../styles/breakpoints" as *;
+
+.section {
+  padding-block: fluid(50, 100);
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: fluid(32, 52);
+}
+
+.heading {
+  max-width: 811px;
+  --block-heading-gap: #{fluid(8, 12)};
+
+  h2 {
+    font-size: fluid(28, 50);
+  }
+
+  p {
+    font-size: fluid(16, 22);
+  }
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: fluid(20, 27);
+  width: 100%;
+
+  @include down(laptop) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include down(tablet) {
+    grid-template-columns: 1fr;
+  }
+}

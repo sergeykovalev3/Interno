@@ -1,0 +1,77 @@
+@use "../../styles/breakpoints" as *;
+
+.section {
+  padding-block: 0 fluid(40, 80);
+}
+
+.link {
+  display: block;
+  text-decoration: none;
+  border-radius: fluid(32, 70);
+  transition: opacity 0.2s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      opacity: 0.92;
+
+      .zoomButton {
+        transform: scale(1.04);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover .zoomButton {
+      transform: none;
+    }
+  }
+}
+
+.frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: fluid(32, 70);
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: fluid(32, 70);
+}
+
+.zoomOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.zoomButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(52px, 11cqi, 132px);
+  height: clamp(52px, 11cqi, 132px);
+  border-radius: 50%;
+  background-color: #fff;
+  box-shadow: 0 fluid(8, 10) fluid(16, 20) rgb(136 136 136 / 25%);
+  transition: transform 0.2s ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.zoomIcon {
+  width: clamp(20px, 2.4cqi, 32px);
+  height: auto;
+}

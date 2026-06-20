@@ -1,0 +1,44 @@
+@use "./reset";
+
+@use "../styles/breakpoints" as *;
+
+:root {
+  --font-family-body: var(--font-jost), sans-serif;
+  --font-family-display: var(--font-dm-serif-display), serif;
+  --container-max: 1230px;
+  --container-padding-x: #{fluid(15, 24)};
+  --color-text: #292f36;
+  --color-text-muted: #4d5053;
+  --color-accent: #cda274;
+  --color-surface: #f4f0ec;
+  --color-white: #ffffff;
+  --color-border: #e7e7e7;
+  --color-error: #d84646;
+  --color-button-black: #292f36;
+  --color-button-black-hover: #141414;
+  --color-button-black-text: #ffffff;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: var(--font-family-body);
+  font-size: 16px;
+  line-height: 150%;
+  font-weight: 400;
+  color: var(--color-text);
+}
+
+html.scroll-lock {
+  overflow: hidden;
+}
+
+html.scroll-lock body {
+  padding-right: var(--scrollbar-width, 0px);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding-x);
+}

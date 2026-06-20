@@ -1,0 +1,41 @@
+@use "../../styles/breakpoints" as *;
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 100dvh;
+}
+
+.wrapper {
+  max-width: 570px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: fluid(16, 21);
+  padding-top: fluid(100, 165);
+  position: relative;
+  z-index: 2;
+
+  h1 {
+    font-size: fluid(40, 85);
+  }
+
+  p {
+    font-size: fluid(16, 22);
+  }
+}
+
+.image {
+  z-index: 1;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0 0 0 fluid(80, 300);
+}

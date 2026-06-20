@@ -1,0 +1,85 @@
+@use "../../styles/breakpoints" as *;
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+.sizeMedium {
+  width: fluid(52, 70);
+  height: fluid(52, 70);
+
+  .icon {
+    width: fluid(8, 10);
+    height: auto;
+  }
+}
+
+.sizeSmall {
+  width: fluid(44, 52);
+  height: fluid(44, 52);
+
+  .icon {
+    width: fluid(7, 8);
+    height: auto;
+  }
+}
+
+.variantSurface {
+  background-color: var(--color-surface);
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: color-mix(in srgb, var(--color-surface) 88%, var(--color-text));
+    }
+  }
+}
+
+.variantWhite {
+  background-color: var(--color-white);
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: color-mix(in srgb, var(--color-white) 90%, var(--color-text));
+    }
+  }
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition: none;
+
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+.root:active:not(:disabled) {
+  transform: scale(0.96);
+}
